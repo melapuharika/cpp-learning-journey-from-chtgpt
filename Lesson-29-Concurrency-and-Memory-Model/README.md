@@ -456,4 +456,110 @@ int main()
 
 fetch_add() adds a value and returns the old value.
 
+### topic 3
+
+Sequential Consistency in C++
+
+ 1. Introduction
+
+Sequential Consistency is a memory ordering model in concurrent programming.
+
+It ensures that all threads observe sequentially consistent atomic operations in one single global order.
+
+This global order must respect the program order of each individual thread.
+
+ 2. Definition
+
+Sequential Consistency is a memory model in which operations appear to execute in a single global order, and this order is consistent with the order of operations within each thread.
+
+In C++, Sequential Consistency is represented by:
+
+`std::memory_order_seq_cst`
+
+3. Why Do We Need Sequential Consistency?
+
+In multithreaded programming, multiple threads access shared atomic variables.
+
+Without proper ordering, different threads may observe operations in unexpected orders.
+
+Sequential Consistency provides a common global order for sequentially consistent atomic operations.
+
+ 4. Syntax
+
+`std::memory_order_seq_cst`
+
+It is the default memory ordering for most atomic operations in C++.
+
+ 5. Example
+
+```cpp
+#include <iostream>
+#include <atomic>
+using namespace std;
+
+atomic<int> counter(0);
+
+int main()
+{
+    counter.store(10, memory_order_seq_cst);
+
+    int value = counter.load(memory_order_seq_cst);
+
+    cout << value;
+
+    return 0;
+}
+```
+
+**Output:**
+
+`10`
+
+ 6. Sequential Consistency with Multiple Threads
+
+Sequential consistency ensures that all threads observe sequentially consistent atomic operations according to one common global order.
+
+The order must preserve the order of operations within each thread.
+
+ 7. Advantages
+
+- Easy to understand and reason about.
+- Provides a consistent global ordering.
+- Simplifies concurrent programming.
+- Helps prevent unexpected observations of atomic operations.
+
+ 8. Disadvantages
+
+- May have performance overhead on some systems.
+- Restricts certain compiler and processor optimizations.
+- May provide stronger ordering than an application requires.
+
+9. Sequential Consistency vs Relaxed Ordering
+
+**Sequential Consistency:**
+- Provides a single global order for sequentially consistent atomic operations.
+- Offers stronger ordering guarantees.
+- Easier to reason about.
+
+**Relaxed Ordering:**
+- Guarantees atomicity.
+- Does not establish synchronization between threads.
+- Allows more freedom for reordering.
+
+ 10. Applications
+
+- Multithreaded Applications.
+- Concurrent Data Structures.
+- Shared Atomic Variables.
+- Thread Synchronization.
+- Lock-Free Algorithms.
+
+ 11. Conclusion
+
+Sequential Consistency is an important concept in the C++ Memory Model.
+
+It provides a single global order for sequentially consistent atomic operations.
+
+Understanding Sequential Consistency helps developers write reliable and predictable multithreaded programs.
+
  10. Compare and Swap
