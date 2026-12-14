@@ -254,3 +254,206 @@ Concurrency and the C++ Memory Model are important concepts in advanced C++ prog
 Concurrency helps manage multiple tasks, while the Memory Model defines how threads safely interact with shared memory.
 
 Understanding threads, synchronization, mutexes, atomic operations, and memory ordering is essential for developing reliable and efficient multithreaded applications.
+
+### topic 2
+
+ Atomic Operations in C++
+
+ 1. Introduction
+
+Atomic Operations are operations that execute as one indivisible unit.
+
+They are mainly used in multithreaded programming to safely access and modify shared variables.
+
+Atomic operations help prevent data races when multiple threads access the same atomic object.
+
+ 2. Why Do We Need Atomic Operations?
+
+When multiple threads access and modify the same shared variable simultaneously, unexpected results may occur.
+
+This problem is called a Race Condition.
+
+Atomic operations help solve this problem by providing indivisible operations on shared data.
+
+ Main Benefits
+
+- Prevent data races on atomic objects.
+- Support safe communication between threads.
+- Provide thread-safe operations.
+- Reduce the need for mutexes in suitable situations.
+- Help build concurrent and lock-free algorithms.
+
+ 3. std::atomic
+
+`std::atomic` is a C++ standard library template that provides atomic operations on supported data types.
+
+**Header File:**
+
+`#include <atomic>`
+
+**Syntax:**
+
+`std::atomic<int> counter(0);`
+
+Here:
+- `std::atomic` represents an atomic type.
+- `int` represents the data type.
+- `counter` is the variable name.
+- `0` is the initial value.
+
+ 4. Simple Atomic Example
+
+```cpp
+#include <iostream>
+#include <atomic>
+using namespace std;
+
+int main()
+{
+    atomic<int> counter(0);
+
+    counter++;
+
+    cout << counter;
+
+    return 0;
+}
+```
+
+**Output:**
+
+`1`
+
+The increment operation is performed atomically.
+
+ 5. Atomic vs Normal Variables
+
+**Normal Variables:**
+- Do not automatically provide thread safety.
+- Concurrent unsynchronized writes can cause data races.
+- Require proper synchronization when shared between threads.
+
+**Atomic Variables:**
+- Provide atomic operations.
+- Prevent data races on the atomic object when accessed through atomic operations.
+- Support safe concurrent access.
+
+ 6. Atomic Operations with Multiple Threads
+
+```cpp
+#include <iostream>
+#include <thread>
+#include <atomic>
+using namespace std;
+
+atomic<int> counter(0);
+
+void increment()
+{
+    for(int i = 0; i < 1000; i++)
+    {
+        counter++;
+    }
+}
+
+int main()
+{
+    thread t1(increment);
+    thread t2(increment);
+
+    t1.join();
+    t2.join();
+
+    cout << counter;
+
+    return 0;
+}
+```
+
+**Output:**
+
+`2000`
+
+Two threads increment the same atomic variable 1000 times each.
+
+The final result is 2000.
+
+ 7. Types of Atomic Operations
+
+ 1. load()
+
+Reads the current value of an atomic variable.
+
+ 2. store()
+
+Updates the value of an atomic variable.
+
+ 3. exchange()
+
+Replaces the current value and returns the previous value.
+
+ 4. fetch_add()
+
+Adds a value and returns the previous value.
+
+ 5. fetch_sub()
+
+Subtracts a value and returns the previous value.
+
+ 6. compare_exchange_weak()
+
+Compares the current value with an expected value and conditionally updates it. It can fail spuriously.
+
+ 7. compare_exchange_strong()
+
+Compares the current value with an expected value and conditionally updates it without spurious failure.
+
+8. Load and Store Example
+
+```cpp
+#include <iostream>
+#include <atomic>
+using namespace std;
+
+int main()
+{
+    atomic<int> number(10);
+
+    number.store(50);
+
+    cout << number.load();
+
+    return 0;
+}
+```
+
+**Output:**
+
+`50`
+
+ 9. fetch_add() Example
+
+```cpp
+#include <iostream>
+#include <atomic>
+using namespace std;
+
+int main()
+{
+    atomic<int> number(10);
+
+    number.fetch_add(5);
+
+    cout << number.load();
+
+    return 0;
+}
+```
+
+**Output:**
+
+`15`
+
+fetch_add() adds a value and returns the old value.
+
+ 10. Compare and Swap
