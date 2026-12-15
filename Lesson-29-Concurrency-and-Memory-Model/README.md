@@ -960,3 +960,107 @@ The release-acquire synchronization ensures that the write to "data" happens-bef
 6. Conclusion
 
 Happens-Before is a fundamental concept in C++ concurrency. It helps programmers understand how operations are ordered and how changes become visible between threads.
+
+### topic 7
+
+Data Race in C++
+
+1. Introduction
+
+A Data Race occurs when two or more threads perform conflicting operations on the same memory location without proper synchronization.
+
+At least one operation must be a write, and the conflicting operations must not be properly ordered using synchronization.
+
+In C++, a data race results in Undefined Behavior (UB).
+
+2. Example of Data Race
+
+#include <iostream>
+#include <thread>
+using namespace std;
+
+int count = 0;
+
+void increase()
+{
+    for (int i = 0; i < 1000; i++)
+    {
+        count++;
+    }
+}
+
+int main()
+{
+    thread t1(increase);
+    thread t2(increase);
+
+    t1.join();
+    t2.join();
+
+    cout << count << endl;
+
+    return 0;
+}
+
+Explanation
+
+- Two threads access the same shared variable.
+- Both threads modify "count".
+- The increment operation is not atomic.
+- There is no synchronization protecting the shared variable.
+- Therefore, a data race occurs.
+
+The program has Undefined Behavior, so its output cannot be reliably predicted.
+
+3. Causes of Data Race
+
+- Multiple threads accessing shared data.
+- Concurrent modification of non-atomic variables.
+- Missing synchronization.
+- Improper use of shared memory.
+
+4. Methods to Prevent Data Race
+
+A. Mutex
+
+A mutex protects shared data by allowing only one thread at a time to enter a protected section.
+
+mutex m;
+int count = 0;
+
+void increase()
+{
+    lock_guard<mutex> lock(m);
+    count++;
+}
+
+B. Atomic
+
+Atomic variables allow safe concurrent atomic operations without requiring a mutex for those operations.
+
+atomic<int> count(0);
+
+void increase()
+{
+    count++;
+}
+
+5. Data Race vs Race Condition
+
+Data Race| Race Condition
+Related to unsynchronized memory access| Related to execution timing
+Can cause Undefined Behavior| May cause incorrect results
+Defined by the C++ Memory Model| General concurrency concept
+
+6. Important Points
+
+- Data races occur between conflicting, potentially concurrent operations.
+- At least one conflicting operation must be a non-atomic write.
+- Read-only access by multiple threads does not cause a data race.
+- Atomic operations prevent data races on the atomic object itself.
+- Mutexes help protect shared resources.
+- Proper synchronization is essential in multithreaded programming.
+
+7. Conclusion
+
+A data race is a serious problem in multithreaded C++ programs. Using mutexes, atomic variables, and proper synchronization helps prevent data races and makes programs safer and more reliable.
