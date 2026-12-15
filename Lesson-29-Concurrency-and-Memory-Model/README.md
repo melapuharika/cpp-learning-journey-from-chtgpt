@@ -1064,3 +1064,105 @@ Defined by the C++ Memory Model| General concurrency concept
 7. Conclusion
 
 A data race is a serious problem in multithreaded C++ programs. Using mutexes, atomic variables, and proper synchronization helps prevent data races and makes programs safer and more reliable.
+
+
+### topic 8
+
+Synchronization in C++
+
+1. Introduction
+
+Synchronization is a technique used in multithreading to coordinate the execution of multiple threads.
+
+It ensures that threads access shared resources safely and in a controlled manner.
+
+2. Why Do We Need Synchronization?
+
+Synchronization is important because it helps to:
+
+- Prevent data races.
+- Protect shared resources.
+- Maintain data consistency.
+- Coordinate multiple threads.
+- Ensure correct program execution.
+
+3. Types of Synchronization
+
+A. Mutex
+
+A mutex (Mutual Exclusion) allows only one thread at a time to access a protected critical section.
+
+B. Lock Guard
+
+"lock_guard" automatically locks a mutex when it is created and unlocks it when it goes out of scope.
+
+C. Unique Lock
+
+"unique_lock" provides flexible locking and unlocking operations.
+
+D. Atomic Operations
+
+Atomic operations perform specific operations without exposing intermediate states to other threads.
+
+E. Condition Variable
+
+A condition variable allows threads to wait until a particular condition becomes true.
+
+F. Semaphore
+
+A semaphore controls access to a limited number of shared resources.
+
+4. Example Using Mutex
+
+#include <iostream>
+#include <thread>
+#include <mutex>
+using namespace std;
+
+int count = 0;
+mutex m;
+
+void increase()
+{
+    for (int i = 0; i < 1000; i++)
+    {
+        lock_guard<mutex> lock(m);
+        count++;
+    }
+}
+
+int main()
+{
+    thread t1(increase);
+    thread t2(increase);
+
+    t1.join();
+    t2.join();
+
+    cout << count << endl;
+
+    return 0;
+}
+
+Output:
+
+2000
+
+5. Advantages of Synchronization
+
+- Prevents data races when used correctly.
+- Maintains data consistency.
+- Protects shared resources.
+- Improves the reliability of multithreaded programs.
+- Coordinates communication between threads.
+
+6. Synchronization vs Data Race
+
+Synchronization| Data Race
+Coordinates threads safely| Conflicting unsynchronized memory access
+Protects shared resources| Can cause undefined behavior
+Helps prevent data races| Results from missing or incorrect synchronization
+
+7. Conclusion
+
+Synchronization is an essential concept in C++ concurrency. It helps multiple threads coordinate their work and safely access shared resources.
