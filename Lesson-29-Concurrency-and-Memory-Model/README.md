@@ -1249,7 +1249,7 @@ It is especially important in multicore and multithreaded systems.
 Cache effects play an important role in C++ performance optimization. Understanding cache memory, locality of reference, cache misses, and false sharing helps developers write more efficient programs.
 
 
-### topic 9
+### topic 10
 
 False Sharing in C++
 
