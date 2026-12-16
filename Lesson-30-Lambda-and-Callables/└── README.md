@@ -77,3 +77,101 @@ Important Points
 Conclusion
 
 Lambda Expressions allow us to write small anonymous functions directly inside our C++ programs, making code simpler and more readable.
+
+### topic 2
+2. Lambda Syntax in C++
+
+What is Lambda Syntax?
+
+Lambda Syntax is the structure used to write a Lambda Expression in C++.
+
+A Lambda Expression contains different parts such as:
+
+- Capture Clause
+- Parameters
+- Return Type
+- Function Body
+
+Basic Syntax
+
+[capture](parameters) -> return_type {
+    // Statements
+};
+
+Parts of Lambda Syntax
+
+1. Capture Clause []
+
+The capture clause is used to access variables from the surrounding scope inside a Lambda Expression.
+
+Example:
+
+[x]
+
+2. Parameters ()
+
+Parameters are used to pass values into a Lambda Expression.
+
+Example:
+
+[](int a, int b)
+
+3. Return Type
+
+The return type specifies what type of value the Lambda Expression returns.
+
+Example:
+
+[](int a, int b) -> int
+
+4. Function Body {}
+
+The function body contains the statements that are executed when the Lambda is called.
+
+Example:
+
+[]() {
+    cout << "Hello";
+}
+
+Example Program
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    auto add = [](int a, int b) -> int {
+        return a + b;
+    };
+
+    cout << add(10, 20);
+
+    return 0;
+}
+
+Output
+
+30
+
+Explanation
+
+1. "auto" automatically identifies the Lambda type.
+2. "add" stores the Lambda Expression.
+3. "[]" is the capture clause.
+4. "(int a, int b)" accepts two integer values.
+5. "-> int" specifies the return type.
+6. "return a + b" returns the sum.
+7. "add(10, 20)" calls the Lambda Expression.
+
+Important Points
+
+- Capture clause is written inside square brackets.
+- Parameters are written inside parentheses.
+- Return type is optional when the compiler can deduce it.
+- Function body is written inside curly braces.
+- Lambda Expressions can accept parameters and return values.
+
+Conclusion
+
+Lambda Syntax defines how to write anonymous functions in C++. Understanding each part helps us write and use Lambda Expressions correctly.
