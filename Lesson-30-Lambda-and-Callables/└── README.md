@@ -175,3 +175,93 @@ Important Points
 Conclusion
 
 Lambda Syntax defines how to write anonymous functions in C++. Understanding each part helps us write and use Lambda Expressions correctly.
+
+### topic 3
+3. Capture by Value in C++
+
+What is Capture by Value?
+
+Capture by Value means copying the value of an outside variable into a Lambda Expression.
+
+The Lambda Expression works with its own copy of the variable.
+
+If the original variable changes, the copied value inside the Lambda remains unchanged.
+
+Syntax
+
+[x]()
+{
+    // Statements
+};
+
+Here, "x" is captured by value.
+
+Example Program
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int x = 10;
+
+    auto display = [x]() {
+        cout << "Value inside Lambda: " << x;
+    };
+
+    display();
+
+    return 0;
+}
+
+Output
+
+Value inside Lambda: 10
+
+Another Example
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int x = 10;
+
+    auto display = [x]() {
+        cout << "Lambda value: " << x << endl;
+    };
+
+    x = 20;
+
+    display();
+
+    cout << "Original value: " << x;
+
+    return 0;
+}
+
+Output
+
+Lambda value: 10
+Original value: 20
+
+Explanation
+
+1. First, we create a variable "x" with value 10.
+2. "[x]" captures the variable by value.
+3. The Lambda stores a copy of "x".
+4. Later, the original variable changes to 20.
+5. But the Lambda still has its copied value 10.
+6. Therefore, both values are different.
+
+Important Points
+
+- Capture by Value copies the variable.
+- Changes to the original variable do not affect the captured copy.
+- The original variable remains unchanged by normal value capture.
+- Capture by Value is written using "[variable_name]".
+- By default, captured values cannot be modified inside the Lambda.
+
+Conclusion
+
+Capture by Value allows a Lambda Expression to use a copy of an outside variable. Changes to the original variable do not affect that copy.
