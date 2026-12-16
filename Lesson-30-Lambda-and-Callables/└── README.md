@@ -265,3 +265,98 @@ Important Points
 Conclusion
 
 Capture by Value allows a Lambda Expression to use a copy of an outside variable. Changes to the original variable do not affect that copy.
+
+### topic 4
+
+4. Capture by Reference in C++
+
+What is Capture by Reference?
+
+Capture by Reference means accessing the original variable inside a Lambda Expression instead of creating a copy.
+
+The Lambda Expression works directly with the original variable.
+
+If the original variable changes, the Lambda can access the updated value.
+
+Syntax
+
+[&x]()
+{
+    // Statements
+};
+
+Here, "&x" means variable "x" is captured by reference.
+
+Example Program
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int x = 10;
+
+    auto display = [&x]() {
+        cout << "Value inside Lambda: " << x;
+    };
+
+    display();
+
+    return 0;
+}
+
+Output
+
+Value inside Lambda: 10
+
+Another Example
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int x = 10;
+
+    auto display = [&x]() {
+        x = 20;
+    };
+
+    display();
+
+    cout << "Original value: " << x;
+
+    return 0;
+}
+
+Output
+
+Original value: 20
+
+Explanation
+
+1. First, we create a variable "x" with value 10.
+2. "[&x]" captures the variable by reference.
+3. The Lambda directly accesses the original variable.
+4. Inside the Lambda, we change "x" to 20.
+5. The original variable is also updated to 20.
+
+Important Points
+
+- Capture by Reference does not create a separate copy.
+- It accesses the original variable.
+- Changes inside the Lambda affect the original variable.
+- It is represented using "&".
+- The original variable must remain alive whenever the Lambda uses it.
+
+Conclusion
+
+Capture by Reference allows a Lambda Expression to access and modify the original variables directly.
+
+Difference Between Capture by Value and Reference
+
+Capture by Value| Capture by Reference
+Creates a copy| Uses original variable
+Uses "[x]"| Uses "[&x]"
+Original value is not changed by the Lambda| Original value can be changed
+Separate copy| Original variable
