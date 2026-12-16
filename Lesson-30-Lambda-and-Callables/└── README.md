@@ -360,3 +360,102 @@ Creates a copy| Uses original variable
 Uses "[x]"| Uses "[&x]"
 Original value is not changed by the Lambda| Original value can be changed
 Separate copy| Original variable
+
+
+### topic 5
+
+5. Mixed Capture in C++
+
+What is Mixed Capture?
+
+Mixed Capture means capturing variables using both Value and Reference in the same Lambda Expression.
+
+Some variables are copied, while other variables are accessed directly.
+
+Syntax
+
+[x, &y]()
+{
+    // Statements
+};
+
+Here:
+
+- "x" is captured by Value.
+- "y" is captured by Reference.
+
+Example Program
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int a = 10;
+    int b = 20;
+
+    auto display = [a, &b]() {
+        cout << "Value of a: " << a << endl;
+
+        b = 50;
+        cout << "Value of b: " << b << endl;
+    };
+
+    display();
+
+    cout << "Original a: " << a << endl;
+    cout << "Original b: " << b << endl;
+
+    return 0;
+}
+
+Output
+
+Value of a: 10
+Value of b: 50
+Original a: 10
+Original b: 50
+
+Explanation
+
+1. We create two variables "a = 10" and "b = 20".
+2. "[a, &b]" captures two variables differently.
+3. "a" is captured by Value, so a copy is created.
+4. "b" is captured by Reference, so the original variable is accessed.
+5. Inside Lambda, we change "b" to 50.
+6. The original "b" also becomes 50.
+7. The original "a" remains 10.
+
+Different Mixed Capture Examples
+
+Capture specific variables
+
+[a, &b]
+
+Capture all variables by Value
+
+[=]
+
+Capture all variables by Reference
+
+[&]
+
+Default Value with Reference
+
+[=, &b]
+
+Default Reference with Value
+
+[&, a]
+
+Important Points
+
+- Mixed Capture combines Value and Reference capture.
+- It allows different variables to be captured differently.
+- Value capture creates a copy.
+- Reference capture accesses the original variable.
+- It provides flexibility when working with multiple variables.
+
+Conclusion
+
+Mixed Capture allows us to capture some variables by Value and other variables by Reference in a single Lambda Expression.
